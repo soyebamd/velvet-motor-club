@@ -1,0 +1,26 @@
+ <svg
+      
+        viewBox="0 0 520 190"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M38 126h34l34-47c10-13 23-20 41-20h155c20 0 34 8 48 23l37 44h49c12 0 21 9 21 21v8H24v-9c0-11 5-20 14-20Z"
+          stroke="currentColor"
+          stroke-width="4"
+        />
+        <circle
+          cx="126"
+          cy="153"
+          r="22"
+          stroke="currentColor"
+          stroke-width="4"
+        />
+        <circle
+          cx="369"
+          cy="153"
+          r="22"
+          stroke="currentColor"
+          stroke-width="4"
+        />
+      </svg>
