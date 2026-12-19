@@ -251,6 +251,9 @@ select {
 .car-card img {
   height: 235px;
 }
+.flex-wrap {
+  flex-wrap: wrap;
+}
 .car-card .meta,
 .post-card .meta {
   display: flex;

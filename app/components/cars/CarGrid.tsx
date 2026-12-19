@@ -1,48 +1,89 @@
-import CarCard from "./CarCard";
+"use client";
 
-export default function CarGrid({ filter = "off", showPost = 3 }) {
-  console.log("showPost:", showPost); // Debugging line to check the value of filter
+import CarCard from "@/app/components/cars/CarCard";
+
+import { CarData } from "@/app/data/cardata";
+
+import { useState } from "react";
+
+import Link from "next/link";
+
+// console.log(CarData.cars);
+
+export default function CarGrid({
+  filter = "off",
+  showPost = 100,
+  tag,
+  type,
+  isBlog = false || "",
+  // isCategory = false,
+}) {
+  const carData = CarData.cars;
+
+  const [category, setCategory] = useState("");
+
+  const storyPost = carData.filter((car) => car.showInBlog === true);
+
+  const allMenuCategory = [...new Set(carData.map((car) => car.category))]; //category
+
+  const categoryPost = carData.filter((car) => car.category == category);
+
+  const ChooseOne = category ? categoryPost : isBlog ? storyPost : carData;
+
+  const carDataArray = ChooseOne.slice(0, showPost).map((car) => {
+    return <CarCard key={car.id} {...car} />;
+  });
+
   return (
     <section className="section container">
       {/* Car Grid */}
 
       <div className="section-head">
         <div>
-          <div className="eyebrow">Hand-picked icons</div>
-          <h2 className="section-title">The collection</h2>
+          <div className="eyebrow">{tag}</div>
+          <h2 className="section-title">{type}</h2>
         </div>
-        <a className="text-link" href="category.html">
-          View all cars ↗
-        </a>
+
+        {isBlog == "" ? (
+          ""
+        ) : (
+          <>
+            {" "}
+            {isBlog ? (
+              <>
+                <Link className="text-link" href="/blog">
+                  View all stories ↗
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link className="text-link" href="/category">
+                  View all cars ↗
+                </Link>
+              </>
+            )}{" "}
+          </>
+        )}
       </div>
-
       {/* Car Filter */}
-
       {filter === "on" ? (
         <div className="filters">
-          <a className="filter active" href="#">
-            All classics
-          </a>
-          <a className="filter" href="#">
-            American muscle
-          </a>
-          <a className="filter" href="#">
-            European icons
-          </a>
-          <a className="filter" href="#">
-            Grand tourers
-          </a>
-          <a className="filter" href="#">
-            1960s–1980s
-          </a>
+          {allMenuCategory.map((cat, index) => {
+            return (
+              <button
+                key={index}
+                className={`filter ${cat === category ? "active" : null}`}
+                onClick={() => setCategory(cat)}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
       ) : null}
-
       <div className="card-grid">
         {/* add post count logic here : showPost */}
-        <CarCard />
-        <CarCard />
-        <CarCard />
+        {carDataArray}
       </div>
     </section>
   );

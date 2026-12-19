@@ -1,6 +1,4 @@
 import Image from "next/image";
-import Header from "@/app/components/layout/Header";
-import Footer from "@/app/components/layout/Footer";
 import FeaturedImage from "@/app/components/home/FeatureImage";
 import Ticker from "@/app/components/home/Ticker";
 import CardGrid from "@/app/components/cars/CarGrid";
@@ -10,13 +8,23 @@ import ModelStrip from "@/app/components/home/ModelStrip";
 export default function Home() {
   return (
     <>
-      <Header />
       <FeaturedImage />
       <Ticker />
-      <CardGrid filter="off" showPost={3} />
+      <CardGrid
+        filter="off"
+        showPost={3}
+        tag={"Hand-picked icons"}
+        type={"The collection"}
+      />
       <FeatureBand />
       <ModelStrip />
-      <Footer />
+      <CardGrid
+        filter="off"
+        showPost={3}
+        tag={"From the journal"}
+        type={"Stories for the road"}
+        isBlog={true}
+      />
     </>
   );
 }

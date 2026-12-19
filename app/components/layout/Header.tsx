@@ -1,30 +1,36 @@
+import Link from "next/link";
+
 export default function Header() {
   return (
     <header className="site-header">
       <div className="nav-wrap">
-        <a className="brand" href="index.html">
+        <Link className="brand" href="/">
           Velvet Motor Club<span>Rare cars · timeless stories</span>
-        </a>
+        </Link>
         <button className="menu-toggle" aria-label="Toggle navigation">
           Menu ☰
         </button>
         <nav className="nav">
-          <a className="active" href="index.html">
+          <Link className="" href="/">
             Home
-          </a>
-          <a className="" href="category.html">
+          </Link>
+
+          <Link className="" href="/category">
             Collection
-          </a>
-          <a className="" href="blog.html">
-            Journal
-          </a>
-          <a className="" href="contact.html">
+          </Link>
+
+          <Link className="" href="/blog">
+            Jurnal
+          </Link>
+
+          <Link className="" href="/contact">
             Contact
-          </a>
+          </Link>
         </nav>
-        <a className="nav-cta" href="contact.html">
+
+        <Link className="nav-cta" href="/contact">
           Enquire about a car ↗
-        </a>
+        </Link>
       </div>
     </header>
   );
