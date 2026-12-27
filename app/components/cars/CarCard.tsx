@@ -1,5 +1,6 @@
 import type { CarCardProps } from "@/app/types/Type";
 import Image from "next/image";
+import Link from "next/link";
 export default function CarCard({
   name,
   image,
@@ -11,9 +12,9 @@ export default function CarCard({
 }: CarCardProps) {
   return (
     <article className="car-card">
-      <a href={`/category/${slug}`}>
+      <Link href={`/category/${slug}`}>
         <Image src={image} alt={name} loading="lazy" width={400} height={235} />
-      </a>
+      </Link>
       <div className="meta flex-wrap ">
         <span>
           {make} · {model}

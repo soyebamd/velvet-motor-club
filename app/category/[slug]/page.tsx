@@ -1,15 +1,25 @@
 import { CarData } from "@/app/data/cardata";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { getPostBySlug } from "@/app/lib/car";
+import { Suspense } from "react";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export default async function CarDetails({ params }: Props) {
+export default function CarDetails({ params }) {
+  return (
+    <Suspense fallback={<>loding post...</>}>
+      <Filter params={params} />
+    </Suspense>
+  );
+}
+
+async function Filter({ params }: Props) {
   const { slug } = await params;
 
-  const getSinglePost = CarData.cars.find((car) => car.slug === slug);
+  const getSinglePost = getPostBySlug(slug);
 
   if (!getSinglePost) {
     notFound();

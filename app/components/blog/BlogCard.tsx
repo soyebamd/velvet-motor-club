@@ -22,7 +22,7 @@ export default function BlogCard({
 
       <div>
         <div className="meta">
-          <span>{category}</span>
+          <span>{category} </span>
           <span>{year}</span>
         </div>
 

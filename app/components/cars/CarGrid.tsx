@@ -3,6 +3,7 @@
 import CarCard from "@/app/components/cars/CarCard";
 
 import { CarData } from "@/app/data/cardata";
+import { CardGridProps } from "@/app/types/Type";
 
 import { useState } from "react";
 
@@ -15,9 +16,10 @@ export default function CarGrid({
   showPost = 100,
   tag,
   type,
-  isBlog = false || "",
+  isBlog = false,
+
   // isCategory = false,
-}) {
+}: CardGridProps) {
   const carData = CarData.cars;
 
   const [category, setCategory] = useState("");
@@ -44,7 +46,7 @@ export default function CarGrid({
           <h2 className="section-title">{type}</h2>
         </div>
 
-        {isBlog == "" ? (
+        {isBlog == false ? (
           ""
         ) : (
           <>

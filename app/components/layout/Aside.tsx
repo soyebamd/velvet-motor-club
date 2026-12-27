@@ -19,10 +19,14 @@ export default function Aside() {
       <div className="sidebar-block">
         <div className="eyebrow">Browse topics</div>
         <ul>
+          <li>
+            <Link href={`/blog/`}>All ↗</Link>
+          </li>
+
           {allMenuCategory.map((cat, index) => {
             return (
               <li key={index}>
-                <Link href={`/category/?cat=${cat}`}>{cat} ↗</Link>
+                <Link href={`/blog/?category=${cat}`}>{cat} ↗</Link>
               </li>
             );
           })}

@@ -27,3 +27,14 @@ export type CarCardProps = {
     // Add your story fields here
   };
 };
+
+export type CardGridProps = {
+  filter: string;
+  isBlog: boolean;
+  showPost: number;
+  title: string;
+
+  tag: string;
+  type: string;
+  goLean: boolean;
+};
