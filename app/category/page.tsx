@@ -2,41 +2,33 @@ import CardGrid from "@/app/components/cars/CarGrid";
 import PageIntro from "@/app/components/layout/PageIntro";
 import { Suspense } from "react";
 
-export default async function Category({ params }) {
+export default async function Category({ searchParams }) {
   return (
     <>
-      <Suspense fallback={<>loding post...</>}>
-        <Filter params={params} />
+      <Suspense fallback={<>Loading posts...</>}>
+        <Filter searchParams={searchParams} />
       </Suspense>
     </>
   );
 }
 
-async function Filter({ params }) {
-  //
-  //
-  //
-  const { slug } = await params;
-  //
-  //
-  //
-  console.log("filter", slug);
+async function Filter({ searchParams }) {
+  const { query } = await searchParams;
+
   return (
     <>
       <PageIntro
-        tagline="The showroom · Curated classics
-"
+        tagline="The showroom · Curated classics"
         title={
           <>
-            {" "}
             A love letter
             <br />
             to the <em>greats.</em>
           </>
         }
-        desc="  Explore our edit of enduring automotive design, from American muscle
-          to European grand tourers. Each car has a story worth telling."
+        desc="Explore our edit of enduring automotive design."
       />
+
       <CardGrid
         filter="on"
         isBlog={false}
@@ -45,7 +37,8 @@ async function Filter({ params }) {
         tag=""
         type=""
         goLean={false}
-        activeCategory="British Classics"
+        activeCategory=""
+        query={query}
       />
     </>
   );

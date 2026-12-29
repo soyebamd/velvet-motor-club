@@ -16,5 +16,5 @@ async function Filter({ searchParams }) {
 
   console.log(search, "search params display");
 
-  return <BlogGrid category={search.category} />;
+  return <BlogGrid category={search.category} query={search} />;
 }

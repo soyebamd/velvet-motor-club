@@ -9,6 +9,8 @@ import { useState } from "react";
 
 import Link from "next/link";
 
+import QueryForm from "@/app/components/layout/Form";
+
 // console.log(CarData.cars);
 
 export default function CarGrid({
@@ -17,6 +19,7 @@ export default function CarGrid({
   tag,
   type,
   isBlog = false,
+  query = "",
 
   // isCategory = false,
 }: CardGridProps) {
@@ -26,11 +29,24 @@ export default function CarGrid({
 
   const storyPost = carData.filter((car) => car.showInBlog === true);
 
-  const allMenuCategory = [...new Set(carData.map((car) => car.category))]; //category
+  const allMenuCategory = [...new Set(carData.map((car) => car.category))]; //category menu for filter
 
   const categoryPost = carData.filter((car) => car.category == category);
 
-  const ChooseOne = category ? categoryPost : isBlog ? storyPost : carData;
+  const searchFilter = carData.filter(
+    (car) =>
+      car.name.toLowerCase().includes(query.trim().toLowerCase()) ||
+      car.tagline.toLowerCase().includes(query.trim().toLowerCase()) ||
+      car.description.toLowerCase().includes(query.trim().toLowerCase()),
+  );
+
+  const ChooseOne = query
+    ? searchFilter
+    : category
+      ? categoryPost
+      : isBlog
+        ? storyPost
+        : carData;
 
   const carDataArray = ChooseOne.slice(0, showPost).map((car) => {
     return <CarCard key={car.id} {...car} />;
@@ -81,10 +97,15 @@ export default function CarGrid({
               </button>
             );
           })}
+          <QueryForm target="category" />
         </div>
       ) : null}
+
+      {searchFilter && <p>{searchFilter.length} car found</p>}
+
       <div className="card-grid">
         {/* add post count logic here : showPost */}
+
         {carDataArray}
       </div>
     </section>

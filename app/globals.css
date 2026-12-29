@@ -97,6 +97,10 @@ select {
 .nav a:hover,
 .nav a.active {
   border-color: var(--ink);
+  color: #bc0c0c;
+}
+.catActive {
+  color: #0000a0;
 }
 .nav-cta,
 .button {
@@ -632,4 +636,18 @@ select {
     padding-left: 18px;
     padding-right: 18px;
   }
+}
+
+.nav-active {
+}
+
+.form {
+  margin-left: auto;
+}
+.form input {
+  border: 1px solid #bc0c0c;
+  font: 9px var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 10px 14px;
 }

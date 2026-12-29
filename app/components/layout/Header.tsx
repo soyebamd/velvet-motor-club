@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import Navigation from "@/app/components/layout/Navigation";
 export default function Header() {
   return (
     <header className="site-header">
@@ -10,24 +11,7 @@ export default function Header() {
         <button className="menu-toggle" aria-label="Toggle navigation">
           Menu ☰
         </button>
-        <nav className="nav">
-          <Link className="" href="/">
-            Home
-          </Link>
-
-          <Link className="" href="/category">
-            Collection
-          </Link>
-
-          <Link className="" href="/blog">
-            Jurnal
-          </Link>
-
-          <Link className="" href="/contact">
-            Contact
-          </Link>
-        </nav>
-
+        <Navigation />
         <Link className="nav-cta" href="/contact">
           Enquire about a car ↗
         </Link>

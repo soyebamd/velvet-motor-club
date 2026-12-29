@@ -1,10 +1,6 @@
-import { CarData } from "@/app/data/cardata";
-import Link from "next/link";
+import AsideLink from "@/app/components/layout/AsideLinks";
+
 export default function Aside() {
-  const carData = CarData.cars;
-
-  const allMenuCategory = [...new Set(carData.map((car) => car.category))]; //category
-
   return (
     <aside className="sidebar">
       <div className="sidebar-block">
@@ -15,23 +11,7 @@ export default function Aside() {
           culture around it.
         </p>
       </div>
-
-      <div className="sidebar-block">
-        <div className="eyebrow">Browse topics</div>
-        <ul>
-          <li>
-            <Link href={`/blog/`}>All ↗</Link>
-          </li>
-
-          {allMenuCategory.map((cat, index) => {
-            return (
-              <li key={index}>
-                <Link href={`/blog/?category=${cat}`}>{cat} ↗</Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <AsideLink />
       <div className="sidebar-block">
         <div className="eyebrow">Have a classic to sell?</div>
         <h3>We'd love to hear its story.</h3>
